@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import FileExplorer from "./components/FileExplorer";
 import CodeEditor from "./components/CodeEditor";
 import TabsBar from "./components/TabsBar";
-import projectData from "./data/project.json";
+import projectData from "../../constant/project.json";
+import UserPrompt from "./components/UserPrompt";
 
 interface FileData {
   path: string;
@@ -42,16 +43,26 @@ export default function Page() {
 
   return (
     <div className="flex h-screen">
+      {/* User Prompt  */}
+
+      <div className="w-[25%]">
+        <UserPrompt />
+      </div>
       {/* Sidebar */}
-      <div className="w-1/4 bg-gray-900 border-r border-gray-700 p-3 overflow-y-auto">
+      <div className="w-[20%] bg-gray-900 border-r border-gray-700 p-3 overflow-y-auto">
         <h2 className="text-green-400 font-semibold mb-2">
           📦 {project.projectId}
         </h2>
-        <FileExplorer structure={project.structure} onOpenFile={openFile} />
+
+        <FileExplorer
+          //@ts-expect-error
+          structure={project.structure}
+          onOpenFile={openFile}
+        />
       </div>
 
       {/* Main Editor */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col w-[55%]">
         <TabsBar
           openFiles={openFiles}
           activeFile={activeFile}

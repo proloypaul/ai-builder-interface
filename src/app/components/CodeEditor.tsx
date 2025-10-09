@@ -12,7 +12,7 @@ export default function CodeEditor({ content, language, onChange }: Props) {
   return (
     <div className="w-full h-full border-l border-gray-700">
       <Editor
-        height="85vh"
+        height="100vh"
         theme="vs-dark"
         defaultLanguage={language}
         defaultValue={content}

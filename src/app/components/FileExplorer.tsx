@@ -34,7 +34,7 @@ export default function FileExplorer({
           ) : (
             <button
               onClick={() => onOpenFile(`${prefix}${item.name}`)}
-              className="text-left pl-4 hover:text-green-400 text-white  active:text-green-400"
+              className={`text-left pl-4 hover:text-green-400  w-full text-white  cursor-pointer`}
             >
               📄 {item.name}
             </button>
