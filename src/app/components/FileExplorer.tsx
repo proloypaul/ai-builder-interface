@@ -25,11 +25,13 @@ export default function FileExplorer({
               <summary className="cursor-pointer text-blue-300 font-medium">
                 📁 {item.name}
               </summary>
-              <FileExplorer
-                structure={item.children || []}
-                onOpenFile={onOpenFile}
-                prefix={`${prefix}${item.name}/`}
-              />
+              <div className="ml-4">
+                <FileExplorer
+                  structure={item.children || []}
+                  onOpenFile={onOpenFile}
+                  prefix={`${prefix}${item.name}/`}
+                />
+              </div>
             </details>
           ) : (
             <button

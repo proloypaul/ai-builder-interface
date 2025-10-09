@@ -41,6 +41,17 @@ export default function Page() {
 
   const active = activeFile ? fileContents[activeFile] : null;
 
+  const handleRemove = (file: string) => {
+    setOpenFiles((files) => files.filter((f) => f !== file));
+    if (activeFile === file) {
+      // Select another file if active is removed
+      setActiveFile((prev) => {
+        const remaining = openFiles.filter((f) => f !== file);
+        return remaining.length ? remaining[0] : null;
+      });
+    }
+  };
+
   return (
     <div className="flex h-screen">
       {/* User Prompt  */}
@@ -67,6 +78,7 @@ export default function Page() {
           openFiles={openFiles}
           activeFile={activeFile}
           onSelect={setActiveFile}
+          onRemove={handleRemove}
         />
         {active ? (
           <CodeEditor
