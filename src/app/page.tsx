@@ -5,6 +5,7 @@ import CodeEditor from "./components/CodeEditor";
 import TabsBar from "./components/TabsBar";
 import projectData from "../../constant/project.json";
 import UserPrompt from "./components/UserPrompt";
+import EditorPage from "./codeServer/page";
 
 interface FileData {
   path: string;
@@ -60,7 +61,7 @@ export default function Page() {
         <UserPrompt />
       </div>
       {/* Sidebar */}
-      <div className="w-[20%] bg-gray-900 border-r border-gray-700 p-3 overflow-y-auto">
+      {/* <div className="w-[20%] bg-gray-900 border-r border-gray-700 p-3 overflow-y-auto">
         <h2 className="text-green-400 font-semibold mb-2">
           📦 {project.projectId}
         </h2>
@@ -70,11 +71,11 @@ export default function Page() {
           structure={project.structure}
           onOpenFile={openFile}
         />
-      </div>
+      </div> */}
 
       {/* Main Editor */}
-      <div className="flex-1 flex flex-col w-[55%]">
-        <TabsBar
+      <div className="flex-1 flex flex-col w-[75%]">
+        {/* <TabsBar
           openFiles={openFiles}
           activeFile={activeFile}
           onSelect={setActiveFile}
@@ -91,7 +92,8 @@ export default function Page() {
           <div className="flex items-center justify-center h-full text-gray-400">
             Select a file to start editing 🧠
           </div>
-        )}
+        )} */}
+        <EditorPage />
       </div>
     </div>
   );

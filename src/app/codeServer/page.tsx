@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 // import { wsClient } from '../websocket';
 
 export default function EditorPage() {
-  const [iframeSrc, setIframeSrc] = useState("");
+  const [iframeSrc, setIframeSrc] = useState(
+    "http://localhost:8080/?folder=/home/coder"
+  );
 
   //   useEffect(() => {
   //     // Example project name
